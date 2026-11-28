@@ -480,6 +480,99 @@ em {
 .spec:nth-child(2) b { color: var(--signal); }
 .spec p { color: var(--ink-2); max-width: 26ch; }
 
+/* ================= PANEL ================= */
+.panel-sec { padding: 4vh 0 18vh; }
+.panel-sec .head { margin-bottom: 40px; }
+.panel-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.panel-tab {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 600 16px/1 var(--sans);
+  color: var(--ink-2);
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 13px 20px 14px;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+.panel-tab:hover { color: var(--ink); border-color: var(--ink); }
+.panel-tab.on { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.panel-tab-n { font: 500 11px/1 var(--mono); opacity: 0.6; }
+.panel-tab-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.panel-tab.on:not(.paused) .panel-tab-bar { animation: tabbar 6s linear both; }
+@keyframes tabbar { to { transform: scaleX(1); } }
+
+.panel-frame {
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 14px 14px 0 var(--ink);
+  transform: perspective(1600px) rotateX(9deg) translateY(40px);
+  transform-origin: 50% 0;
+  opacity: 0;
+  transition: transform 1.1s var(--ease), opacity 0.8s var(--ease);
+}
+.panel-frame.in { transform: none; opacity: 1; }
+.panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  background: var(--paper-2);
+  border-bottom: 1.5px solid var(--ink);
+}
+.panel-bar span { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.panel-bar span:first-child { background: var(--signal); }
+.panel-bar em {
+  margin-left: 12px;
+  font: 500 12px/1 var(--mono);
+  font-style: normal;
+  color: var(--ink-2);
+}
+.panel-view { position: relative; aspect-ratio: 1440 / 900; background: #f6f7fb; }
+.panel-view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity 0.6s var(--ease), transform 1.2s var(--ease);
+}
+.panel-view img.on { opacity: 1; transform: none; }
+
+.panel-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-top: 34px;
+}
+.panel-desc {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  max-width: 34ch;
+  animation: fadeUp 0.6s var(--ease) both;
+}
+.panel-note { font: 500 12px/1.4 var(--mono); color: var(--ink-2); white-space: nowrap; }
+
 /* ================= KALKULYATOR ================= */
 .calc { background: var(--ink); color: var(--paper); padding: 16vh 0; }
 .calc .kicker { color: rgba(241, 236, 226, 0.55); }
@@ -831,6 +924,20 @@ input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px 
   .spec:nth-child(even) { border-left: 1px solid var(--line); padding-left: 14px; }
   .spec b { font-size: 54px; margin-bottom: 10px; }
   .spec p { font-size: 14px; }
+
+  /* panel: telefonda kerakli qismini kattaroq ko'rsatamiz */
+  .panel-sec { padding: 2vh 0 10vh; }
+  .panel-sec .head { margin-bottom: 26px; }
+  .panel-tabs { flex-wrap: nowrap; gap: 6px; }
+  .panel-tab { flex: 1 1 0; justify-content: center; padding: 11px 6px 12px; font-size: 13px; white-space: nowrap; }
+  .panel-tab-n { display: none; }
+  .panel-frame { box-shadow: 7px 7px 0 var(--ink); border-radius: 12px; }
+  .panel-bar { padding: 9px 12px; }
+  .panel-view { aspect-ratio: auto; height: 440px; }
+  .panel-view img { object-position: var(--fx) 0; }
+  .panel-foot { flex-direction: column; gap: 10px; margin-top: 22px; }
+  .panel-desc { font-size: 18px; }
+  .panel-note { white-space: normal; font-size: 11px; }
 
   /* kalkulyator */
   .calc { padding: 10vh 0; }

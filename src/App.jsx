@@ -361,6 +361,103 @@ function Specs() {
   )
 }
 
+/* ---------- 5b. Haqiqiy panel ---------- */
+
+const shots = [
+  {
+    key: 'chat',
+    tab: 'Chatlar',
+    src: '/shots/chat.webp',
+    d: "AI mijoz bilan yozishadi, narxni aytadi va bronga olib boradi.",
+    fx: '58%',
+  },
+  {
+    key: 'leads',
+    tab: 'Leadlar',
+    src: '/shots/leads.webp',
+    d: 'Har bir mijozga baho: qizigan, iliq, sovuq. Kim nima istaydi — bir qarashda.',
+    fx: '30%',
+  },
+  {
+    key: 'ai',
+    tab: 'AI sozlamalari',
+    src: '/shots/ai.webp',
+    d: "Ism, ohang, javob uzunligi — o'zingiz sozlaysiz.",
+    fx: '22%',
+  },
+]
+
+function Panel() {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [ref, inView] = useInView(0.25)
+
+  useEffect(() => {
+    if (!inView || paused || prefersReducedMotion()) return
+    const id = setTimeout(() => setActive((a) => (a + 1) % shots.length), 6000)
+    return () => clearTimeout(id)
+  }, [active, inView, paused])
+
+  const pick = (i) => {
+    setActive(i)
+    setPaused(true)
+  }
+
+  return (
+    <section className="panel-sec wrap">
+      <Head n="04" label="Panel">
+        Haqiqiy panel. <em>Haqiqiy</em> mijozlar.
+      </Head>
+
+      <div className="panel-tabs" role="tablist">
+        {shots.map((s, i) => (
+          <button
+            key={s.key}
+            role="tab"
+            aria-selected={i === active}
+            className={`panel-tab ${i === active ? 'on' : ''} ${paused ? 'paused' : ''}`}
+            onClick={() => pick(i)}
+          >
+            <span className="panel-tab-n">0{i + 1}</span>
+            {s.tab}
+            <i className="panel-tab-bar" />
+          </button>
+        ))}
+      </div>
+
+      <div ref={ref} className={`panel-frame ${inView ? 'in' : ''}`}>
+        <div className="panel-bar" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <em>panel · {shots[active].tab.toLowerCase()}</em>
+        </div>
+        <div className="panel-view">
+          {shots.map((s, i) => (
+            <img
+              key={s.key}
+              src={s.src}
+              alt={`AI Sotuvchi paneli — ${s.tab}`}
+              width="1440"
+              height="900"
+              loading="lazy"
+              className={i === active ? 'on' : ''}
+              style={{ '--fx': s.fx }}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="panel-foot">
+        <p key={active} className="panel-desc">
+          {shots[active].d}
+        </p>
+        <span className="panel-note">Haqiqiy ekran · mijoz ismlari o'zgartirilgan</span>
+      </div>
+    </section>
+  )
+}
+
 /* ---------- 6. Kalkulyator ---------- */
 
 function Field({ label, value, min, max, step, onChange, format }) {
@@ -399,7 +496,7 @@ function Calculator() {
   return (
     <section className="calc">
       <div className="wrap">
-        <Head n="04" label="Hisob-kitob">
+        <Head n="05" label="Hisob-kitob">
           $200 qimmatmi? <em>Keling, hisoblaymiz.</em>
         </Head>
         <div className="calc-grid">
@@ -446,7 +543,7 @@ function Offer() {
   return (
     <section className="offer wrap" id="narx">
       <div className="offer-copy">
-        <Head n="05" label="Narx">
+        <Head n="06" label="Narx">
           Bir marta to'laysiz. <em>Natija bo'lmasa</em> — yarmi qaytadi.
         </Head>
         <Reveal as="p" delay={150}>
@@ -503,7 +600,7 @@ function Faq() {
   const [open, setOpen] = useState(0)
   return (
     <section className="faq wrap">
-      <Head n="06" label="Savollar">
+      <Head n="07" label="Savollar">
         Odatda <em>shularni</em> so'rashadi
       </Head>
       <div className="faq-list">
@@ -624,6 +721,7 @@ export default function App() {
         <Problem />
         <Story />
         <Specs />
+        <Panel />
         <Calculator />
         <Offer />
         <Faq />
