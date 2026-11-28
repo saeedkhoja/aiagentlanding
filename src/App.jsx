@@ -368,22 +368,22 @@ const shots = [
     key: 'chat',
     tab: 'Chatlar',
     src: '/shots/chat.webp',
+    m: '/shots/chat-m.webp',
     d: "AI mijoz bilan yozishadi, narxni aytadi va bronga olib boradi.",
-    fx: '58%',
   },
   {
     key: 'leads',
     tab: 'Leadlar',
     src: '/shots/leads.webp',
+    m: '/shots/leads-m.webp',
     d: 'Har bir mijozga baho: qizigan, iliq, sovuq. Kim nima istaydi — bir qarashda.',
-    fx: '30%',
   },
   {
     key: 'ai',
     tab: 'AI sozlamalari',
     src: '/shots/ai.webp',
+    m: '/shots/ai-m.webp',
     d: "Ism, ohang, javob uzunligi — o'zingiz sozlaysiz.",
-    fx: '22%',
   },
 ]
 
@@ -434,16 +434,10 @@ function Panel() {
         </div>
         <div className="panel-view">
           {shots.map((s, i) => (
-            <img
-              key={s.key}
-              src={s.src}
-              alt={`AI Sotuvchi paneli — ${s.tab}`}
-              width="1440"
-              height="900"
-              loading="lazy"
-              className={i === active ? 'on' : ''}
-              style={{ '--fx': s.fx }}
-            />
+            <picture key={s.key} className={i === active ? 'on' : ''}>
+              <source media="(max-width: 640px)" srcSet={s.m} />
+              <img src={s.src} alt={`AI Sotuvchi paneli — ${s.tab}`} loading="lazy" />
+            </picture>
           ))}
         </div>
       </div>
