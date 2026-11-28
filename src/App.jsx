@@ -394,13 +394,13 @@ function Calculator() {
   const lostClients = (daily * 30 * lost) / 100
   const money = lostClients * 0.1 * check
   const shown = useTween(money)
-  const share = money > 0 ? Math.max(1, Math.round((500 / money) * 100)) : 0
+  const share = money > 0 ? Math.max(1, Math.round((200 / money) * 100)) : 0
 
   return (
     <section className="calc">
       <div className="wrap">
         <Head n="04" label="Hisob-kitob">
-          $500 qimmatmi? <em>Keling, hisoblaymiz.</em>
+          $200 qimmatmi? <em>Keling, hisoblaymiz.</em>
         </Head>
         <div className="calc-grid">
           <Reveal className="calc-fields">
@@ -417,8 +417,8 @@ function Calculator() {
                 <small>javobsiz suhbat / oy</small>
               </div>
               <div>
-                <b>{money >= 500 ? `${share}%` : '—'}</b>
-                <small>{money >= 500 ? "$500 shu summaning" : 'hozircha kerak emas'}</small>
+                <b>{money >= 200 ? `${share}%` : '—'}</b>
+                <small>{money >= 200 ? "$200 shu summaning" : 'hozircha kerak emas'}</small>
               </div>
             </div>
             <small className="calc-note">Taxminiy: 10% sotib olish ehtimoli bilan.</small>
@@ -475,7 +475,7 @@ function Offer() {
         </ul>
         <div className="r-total">
           <span>JAMI</span>
-          <b>$500</b>
+          <b>$200</b>
         </div>
         <p className="r-foot">bir martalik o'rnatish</p>
         <div className="stamp">
